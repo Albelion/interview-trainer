@@ -1,0 +1,29 @@
+[project]
+name = "interview-trainer"
+version = "0.1.0"
+description = "AI interviewer for AI developer positions with a rubric-based judge"
+requires-python = ">=3.12"
+dependencies = [
+    "gigachat>=0.2.4",
+    "pydantic-settings>=2.16",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2",
+    "ruff>=0.17",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
