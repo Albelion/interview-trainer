@@ -5,6 +5,7 @@ description = "AI interviewer for AI developer positions with a rubric-based jud
 requires-python = ">=3.12"
 dependencies = [
     "gigachat>=0.2.4",
+    "langgraph>=1.2",
     "pydantic-settings>=2.16",
     "pyyaml>=6.0",
 ]
