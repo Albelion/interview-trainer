@@ -5,6 +5,15 @@ from gigachat import GigaChat
 from interview_trainer.config import Settings
 
 
+def build_messages(system: str, user: str) -> dict:
+    return {
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ]
+    }
+
+
 class GigaChatClient:
     def __init__(self, settings: Settings) -> None:
         self._client = GigaChat(
@@ -15,8 +24,8 @@ class GigaChatClient:
             ssl_context=ssl.create_default_context(),
         )
 
-    def ask(self, prompt: str) -> str:
-        response = self._client.chat.create(prompt)
+    def ask(self, system: str, user: str) -> str:
+        response = self._client.chat.create(build_messages(system, user))
         text = "".join(part.text or "" for part in response.messages[0].content)
         if not text:
             reason = response.finish_reason

@@ -8,7 +8,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
 from interview_trainer.llm import GigaChatClient
-from interview_trainer.prompts import build_assess_prompt, build_follow_up_prompt
+from interview_trainer.prompts import build_assess_system, build_follow_up_system, wrap_answer
 from interview_trainer.questions import Question
 
 
@@ -61,13 +61,14 @@ def ask_question(state: InterviewState) -> dict:
 
 
 def assess_answer(state: InterviewState, llm: GigaChatClient) -> dict:
-    prompt = build_assess_prompt(current_question(state), state["answer"])
-    return {"is_weak": parse_verdict(llm.ask(prompt))}
+    system = build_assess_system(current_question(state))
+    verdict = llm.ask(system, wrap_answer(state["answer"]))
+    return {"is_weak": parse_verdict(verdict)}
 
 
 def ask_follow_up(state: InterviewState, llm: GigaChatClient) -> dict:
-    prompt = build_follow_up_prompt(current_question(state), state["answer"])
-    follow_up = llm.ask(prompt).strip()
+    system = build_follow_up_system(current_question(state))
+    follow_up = llm.ask(system, wrap_answer(state["answer"])).strip()
     print(f"\nУточнение: {follow_up}")
     return {"follow_up": follow_up, "follow_up_answer": read_answer()}
 
