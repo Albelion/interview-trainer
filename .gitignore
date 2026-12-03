@@ -7,8 +7,3 @@ __pycache__/
 *.egg-info/
 .idea/
 .vscode/
-
-# Personal, local only
-CLAUDE.md
-CLAUDE.local.md
-PLAN.md
