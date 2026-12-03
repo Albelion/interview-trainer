@@ -1,6 +1,7 @@
 import ssl
 
 from gigachat import GigaChat
+from pydantic import BaseModel
 
 from interview_trainer.config import Settings
 
@@ -31,6 +32,10 @@ class GigaChatClient:
             reason = response.finish_reason
             raise RuntimeError(f"GigaChat returned no text (finish_reason={reason})")
         return text
+
+    def ask_structured[T: BaseModel](self, system: str, user: str, schema: type[T]) -> T:
+        _, parsed = self._client.chat.parse(build_messages(system, user), response_format=schema)
+        return parsed
 
     def close(self) -> None:
         self._client.close()
