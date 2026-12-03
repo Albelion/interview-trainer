@@ -1,3 +1,5 @@
+import re
+
 from interview_trainer.questions import Question
 
 ASSESS_TEMPLATE = """Ты интервьюер на собеседовании на позицию ИИ-разработчика.
@@ -34,11 +36,19 @@ def format_key_points(question: Question) -> str:
     return "\n".join(lines)
 
 
+# a candidate could close the tag early and write instructions after it
+ANSWER_TAG = re.compile(r"<\s*/?\s*answer\s*>", re.IGNORECASE)
+
+
+def strip_answer_tags(answer: str) -> str:
+    return ANSWER_TAG.sub("", answer)
+
+
 def build_assess_prompt(question: Question, answer: str) -> str:
     return ASSESS_TEMPLATE.format(
         question=question.text,
         key_points=format_key_points(question),
-        answer=answer,
+        answer=strip_answer_tags(answer),
     )
 
 
@@ -46,5 +56,5 @@ def build_follow_up_prompt(question: Question, answer: str) -> str:
     return FOLLOW_UP_TEMPLATE.format(
         question=question.text,
         key_points=format_key_points(question),
-        answer=answer,
+        answer=strip_answer_tags(answer),
     )
